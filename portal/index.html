@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StreamFlix | Centro de demostración</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">S</span>
+            <span>STREAMFLIX</span>
+        </div>
+        <nav>
+            <button class="nav-item active" data-view="inicio">Inicio</button>
+            <button class="nav-item" data-view="recomendador">Recomendador</button>
+            <button class="nav-item" data-view="datos">Datos y patrones</button>
+            <button class="nav-item" data-view="modelo">Modelos</button>
+            <button class="nav-item" data-view="resultados">Resultados</button>
+            <button class="nav-item" data-view="arquitectura">Arquitectura</button>
+        </nav>
+        <div class="sidebar-status">
+            <span class="status-dot"></span>
+            Sistema de demostración activo
+        </div>
+    </aside>
+
+    <main>
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Demostración interactiva</p>
+                <h1 id="view-title">Bienvenido a StreamFlix</h1>
+            </div>
+            <div class="header-actions">
+                <span id="dataset-status" class="pill">Cargando datos...</span>
+            </div>
+        </header>
+
+        <section id="view-inicio" class="view active">
+            <div class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">Experiencia personalizada</p>
+                    <h2>Descubre qué recomendaría el sistema</h2>
+                    <p>
+                        Selecciona un perfil, idioma y cantidad de actividad.
+                        El modelo combinará comportamiento, metadatos y una explicación
+                        basada en el árbol de decisión.
+                    </p>
+                    <button class="primary" data-open-recommender>
+                        Probar recomendador
+                    </button>
+                </div>
+                <div class="hero-metrics">
+                    <article>
+                        <strong id="hero-users">2.000</strong>
+                        <span>usuarios sintéticos</span>
+                    </article>
+                    <article>
+                        <strong id="hero-movies">500</strong>
+                        <span>películas</span>
+                    </article>
+                    <article>
+                        <strong>60.000</strong>
+                        <span>interacciones</span>
+                    </article>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Cómo funciona</p>
+                    <h2>Un ranking explicado en cinco pasos</h2>
+                </div>
+            </div>
+            <div class="steps-grid">
+                <article><span>01</span><h3>Genera candidatos</h3><p>Usuarios similares y metadatos de películas.</p></article>
+                <article><span>02</span><h3>Aplica el peso</h3><p>Combina colaborativo y contenido con <code>alpha</code>.</p></article>
+                <article><span>03</span><h3>Clasifica</h3><p>Un árbol Gini decide si recomendar o no.</p></article>
+                <article><span>04</span><h3>Expande</h3><p>El grafo busca sagas, directores y géneros relacionados.</p></article>
+                <article><span>05</span><h3>Ordena</h3><p>Presenta un Top 10 explicable.</p></article>
+            </div>
+        </section>
+
+        <section id="view-recomendador" class="view">
+            <div class="demo-layout">
+                <aside class="controls-card">
+                    <p class="eyebrow">Perfil de usuario</p>
+                    <h2>Configurar experiencia</h2>
+
+                    <label>
+                        Perfil latente
+                        <select id="profile-select">
+                            <option value="0">Fan de acción</option>
+                            <option value="1">Cinéfilo de drama</option>
+                            <option value="2">Familiar</option>
+                            <option value="3">Comedia/Romance</option>
+                            <option value="4">Ciencia ficción/Terror</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Idioma preferido
+                        <select id="language-select">
+                            <option value="Espanol">Español</option>
+                            <option value="Ingles">Inglés</option>
+                            <option value="Portugues">Portugués</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Interacciones disponibles
+                        <input id="interactions-range" type="range" min="0" max="100" value="18">
+                        <span class="range-value"><strong id="interaction-value">18</strong> vistas</span>
+                    </label>
+
+                    <div class="alpha-preview">
+                        <span>Peso colaborativo</span>
+                        <strong id="alpha-value">47.37%</strong>
+                    </div>
+                    <button id="generate-button" class="primary wide">Generar recomendaciones</button>
+                </aside>
+
+                <div class="recommendation-panel">
+                    <div class="section-heading compact">
+                        <div>
+                            <p class="eyebrow">Resultado interactivo</p>
+                            <h2>Top 10 para este perfil</h2>
+                        </div>
+                        <span id="recommendation-count" class="pill">Cargando...</span>
+                    </div>
+                    <div id="recommendation-grid" class="movie-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-datos" class="view">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Dataset sintético</p>
+                    <h2>Patrones inducidos por construcción</h2>
+                </div>
+            </div>
+            <div class="kpi-grid">
+                <article><span>Correlación calificación/finalización</span><strong>0.8026</strong></article>
+                <article><span>Calificación alta finalizada >80 %</span><strong>99.54%</strong></article>
+                <article><span>Coincidencia con perfil</span><strong>74.00%</strong></article>
+                <article><span>Ruido de calificación</span><strong>σ 0.8</strong></article>
+            </div>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Tipos de datos</h3>
+                    <div class="data-table">
+                        <div><strong>Usuario</strong><span>ID, perfil, idioma, edad</span></div>
+                        <div><strong>Película</strong><span>Género, director, idioma, año, duración</span></div>
+                        <div><strong>Interacción</strong><span>Calificación, tiempo visto, finalización</span></div>
+                    </div>
+                </article>
+                <article class="card">
+                    <h3>Patrón principal</h3>
+                    <p>
+                        El 70 % de las interacciones corresponde al perfil latente del usuario.
+                        El 30 % restante introduce variedad y evita patrones perfectos.
+                    </p>
+                    <div class="bar-row"><span>Perfil coincide</span><div><i style="width:74%"></i></div><strong>74%</strong></div>
+                    <div class="bar-row"><span>Variación inducida</span><div><i style="width:26%"></i></div><strong>26%</strong></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="view-modelo" class="view">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Técnicas aplicadas</p>
+                    <h2>Componentes del pipeline</h2>
+                </div>
+            </div>
+            <div class="model-grid">
+                <article class="card">
+                    <span class="model-number">01</span>
+                    <h3>Filtrado colaborativo</h3>
+                    <p>Similitud coseno entre vectores de calificaciones de usuarios.</p>
+                </article>
+                <article class="card">
+                    <span class="model-number">02</span>
+                    <h3>Basado en contenido</h3>
+                    <p>Género, director, actores, idioma, perfil y palabras clave.</p>
+                </article>
+                <article class="card">
+                    <span class="model-number">03</span>
+                    <h3>Árbol Gini</h3>
+                    <p>Profundidad máxima 5 y clasificación recomendada/no recomendada.</p>
+                </article>
+                <article class="card">
+                    <span class="model-number">04</span>
+                    <h3>Grafo recursivo</h3>
+                    <p>Profundidad 2, visitados y decaimiento 0.5^profundidad.</p>
+                </article>
+            </div>
+            <div class="formula-card">
+                <span>Peso dinámico</span>
+                <strong>alpha = n / (n + k)</strong>
+                <small><code>k = 30</code> seleccionado mediante validación cruzada</small>
+            </div>
+        </section>
+
+        <section id="view-resultados" class="view">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Ejecución real</p>
+                    <h2>Estudio de ablación</h2>
+                </div>
+                <span class="pill">80/20 + 5-fold</span>
+            </div>
+            <div class="results-table-wrap">
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Modelo</th>
+                            <th>Precision@10</th>
+                            <th>Recall@10</th>
+                            <th>NDCG@10</th>
+                            <th>RMSE</th>
+                            <th>MAE</th>
+                            <th>Diversidad</th>
+                            <th>Cobertura</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="chart-grid">
+                <article class="card"><h3>NDCG@10 por modelo</h3><div id="ndcg-chart" class="bars"></div></article>
+                <article class="card"><h3>RMSE por modelo</h3><div id="rmse-chart" class="bars"></div></article>
+            </div>
+        </section>
+
+        <section id="view-arquitectura" class="view">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Diseño técnico</p>
+                    <h2>Arquitectura del sistema</h2>
+                </div>
+            </div>
+            <div class="architecture">
+                <article><span>1</span><h3>Clientes</h3><p>Portal y API StreamFlix</p></article>
+                <div class="arrow">→</div>
+                <article><span>2</span><h3>Java API</h3><p>Controla el pipeline</p></article>
+                <div class="arrow">→</div>
+                <article><span>3</span><h3>Motor</h3><p>Híbrido, árbol y grafo</p></article>
+                <div class="arrow">→</div>
+                <article><span>4</span><h3>Datos</h3><p>Interacciones, catálogo y caché</p></article>
+            </div>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Producción para 15 millones</h3>
+                    <ul>
+                        <li>Precalcular vecinos y recomendaciones.</li>
+                        <li>Usar caché Redis.</li>
+                        <li>Particionar usuarios y catálogo.</li>
+                        <li>Balancear carga regionalmente.</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h3>Privacidad</h3>
+                    <ul>
+                        <li>Consentimiento y Ley 29733.</li>
+                        <li>Anonimizar identificadores.</li>
+                        <li>Minimizar datos retenidos.</li>
+                        <li>Registrar auditoría de acceso.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div id="movie-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button id="close-modal" class="modal-close" aria-label="Cerrar">×</button>
+            <p class="eyebrow">Explicación del sistema</p>
+            <h2 id="modal-title"></h2>
+            <div id="modal-reason" class="modal-reason"></div>
+            <div id="modal-details" class="modal-details"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
